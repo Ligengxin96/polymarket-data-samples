@@ -16,7 +16,6 @@ polymarket-data-samples/
   data/polymarket/daily/price_change/BTC-5m/BTC-5m-price_change-<date>.jsonl.gz
   data/polymarket/daily/last_trade_price/BTC-5m/BTC-5m-last_trade_price-<date>.jsonl.gz
   data/chainlink/daily/prices/BTCUSD/BTCUSD-prices-<date>.csv.gz
-  data/chainlink-twap-30s/daily/prices/BTCUSD/BTCUSD-twap30s-prices-<date>.csv.gz
   data/chainlink-twap-60s/daily/prices/BTCUSD/BTCUSD-twap60s-prices-<date>.csv.gz
 ```
 
@@ -32,7 +31,7 @@ more intervals and more days under it.
 | feed_ts_ms | price event time (ms, second-aligned) |
 | value | price as float (convenience) |
 | full_accuracy_value | exact price: integer string scaled by 1e18 — divide by 1e18 |
-| server_ts_ms | relay server send time |
+| server_ts_ms | relay server send time; empty from 2026-10-20 (UTC) on |
 | recv_ms | collector receive time |
 
 Note: two rows in the same second with different values = a same-second feed correction; the later recv_ms wins.
@@ -61,7 +60,7 @@ Settlement source change: markets from **2026-08-07 00:00 UTC** onward (those wi
 - from 2026-08-07: 5-minute markets settled on the 30s-lookback stream, 15-minute markets on the 60s stream
 - from 2026-08-13 upstream began migrating 5-minute markets to the 60s stream, completing on 2026-08-14; **since 2026-08-15 every market, 5-minute and 15-minute alike, settles on the 60s stream**
 
-The `twap30s` stream is still collected and still ships with every day of the dataset, but it no longer decides any market's outcome. The full dataset ships both as `twap30s`/`twap60s` price files (same columns as `prices`, coverage from 2026-08-08) — recompute post-switch markets from the stream the market's own config names, not from the instantaneous `prices` files.
+The `twap30s` stream no longer decides any market's outcome; it was collected and shipped through 2026-10-19 (UTC) and stopped from 2026-10-20. The full dataset ships both as `twap30s`/`twap60s` price files (same columns as `prices`; `twap30s` covers 2026-08-08 to 2026-10-19, `twap60s` from 2026-08-08 on) — recompute post-switch markets from the stream the market's own config names, not from the instantaneous `prices` files.
 
 ## <SERIES>-book-<date>.jsonl.gz — full-depth order book snapshots
 
@@ -74,6 +73,8 @@ The `twap30s` stream is still collected and still ships with every day of the da
 | payload.bids[] / payload.asks[] | all price levels, {price, size} strings |
 
 Note: book state at time t = the token's latest snapshot with recv_ms <= t.
+
+Archival rate (disclosed): snapshots are kept at most 1 per token per 1000ms (keep-first within each window) **through 2026-11-26**, and are **unthrottled from 2026-11-28** — every snapshot the venue pushed is archived. 2026-11-27 is a mixed day: throttled until the collector restart that day, unthrottled after it, so its file can hold snapshots less than 1000ms apart. The venue pushes snapshots on trading activity, not on a timer, so the interval between two snapshots is uneven and can reach tens of seconds on a quiet market.
 
 ## <SERIES>-best_bid_ask-<date>.jsonl.gz — top of book, unthrottled
 
@@ -91,21 +92,21 @@ Note: book state at time t = the token's latest snapshot with recv_ms <= t.
 
 **Every value inside `payload` is a string**, including the timestamp. We
 normalise the venue's event time into the top-level numeric `event_ts_ms`, so
-read that instead of parsing `payload.timestamp` — measured over 541,310 frames
-the two are identical on every single row.
+read that instead of parsing `payload.timestamp` — measured over all 1,045,576 frames
+of the sample day the two are identical on every single row.
 
 The venue emits one of these whenever a token's top of book moves. Prices only —
 there are **no sizes** here; for depth use `book` snapshots and `price_change`
 deltas. The two legs of a market are normally pushed together (measured on
-2026-09-08: 644,259 pairs against 2,579 single-leg pushes).
+2026-11-29: 517,876 pairs against 6,623 single-leg pushes).
 
 **An empty side is encoded as a price, not as null or a missing field**, and
 because the two outcomes of a market always sum to 1, it shows up differently on
 each leg: `best_bid = "0"` means *nobody is bidding*, and `best_ask = "1"` means
 *nobody is offering below the cap*. They are the same event seen from the two
-complementary tokens, and the counts prove it — on the sample day 11,043 frames
-carry `best_bid = "0"` and exactly 11,043 carry `best_ask = "1"` (22,086 rows,
-1.68%, no row has both).
+complementary tokens, and the counts prove it — on the sample day 8,990 frames
+carry `best_bid = "0"` and exactly 8,990 carry `best_ask = "1"` (17,980 rows,
+1.72%, no row has both).
 
 So the domain to test against is the **closed interval [0, 1]**, not the
 [0.001, 0.999] of a live quote. `"1"` is not a corrupt value here; treating it
@@ -114,10 +115,11 @@ as one discards the rows where the book state is least ambiguous.
 **Why this file exists.** `price_change` already carries best_bid/best_ask on
 every entry, but it is throttled, so a top of book rebuilt from deltas alone
 skips moves. Counting a "move" as a change in the (best bid, best ask) pair for
-one token, the same way on both files, the sample day holds **454,790** moves in
-this file and only **288,298 — 63.4%** are recoverable from the deltas. BTC is
-the best case (deltas kept at 1/20ms for BTC, 1/100ms for ETH, 1/500ms for
-everything else); on other assets far less survives.
+one token, the same way on both files, the sample day holds **416,324** moves in
+this file and only **347,274 — 83.4%** are recoverable from the deltas. That is
+at the finest throttle we run (on the sample day deltas were kept at 1/20ms for
+every asset); before 2026-10-18 only BTC ran at 20ms (ETH 1/100ms, everything
+else 1/500ms), so on those days other assets keep far less.
 
 Availability: from 2026-09-02 (collection started 00:42:18 UTC that day, so it
 is missing its first 42 minutes); the first complete UTC day is 2026-09-03.
@@ -139,8 +141,9 @@ Throttling (disclosed): frames are kept at most 1 per market per N ms (keep-firs
 
 - from 2026-06-06: all assets 500ms
 - from 2026-08-25: BTC 20ms, ETH 100ms; all others 500ms
+- from 2026-10-18: all assets 20ms
 
-So a BTC day from 2026-08-25 onward carries roughly 25x the deltas of an earlier one. If you reconstruct books across a date range that spans the change, expect the resolution to change with it.
+So a BTC day from 2026-08-25 onward carries roughly 25x the deltas of an earlier one, and from 2026-10-18 every other asset is captured at the same 20ms. If you reconstruct books across a date range that spans the change, expect the resolution to change with it.
 
 ## <SERIES>-last_trade_price-<date>.jsonl.gz — trade prints
 
