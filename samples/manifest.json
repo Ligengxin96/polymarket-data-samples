@@ -1,63 +1,63 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-09",
   "venue": "polymarket",
-  "note": "free sample: one real unmodified UTC day (2026-11-30), laid out exactly as the paid archive is",
+  "note": "free sample: one real unmodified UTC day (2026-12-09), laid out exactly as the paid archive is",
   "bundle": {
     "name": "polymarket-data-samples.tar.gz",
     "topLevelDir": "polymarket-data-samples",
-    "bytes": 464438668,
-    "sha256": "ba28d1431d16012be48789e5cf7c90a1483e4e45958f7c491d932637f024453a",
-    "url": "https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz"
+    "bytes": 488731639,
+    "sha256": "fc2a72de4aea5aa8e67731177a800b2f962d7bff9b6e3615901d25e1e677d875",
+    "url": "https://github.com/outcometick/polymarket-data-samples/releases/latest/download/polymarket-data-samples.tar.gz"
   },
   "files": [
     {
-      "path": "data/chainlink/daily/prices/BTCUSD/BTCUSD-prices-2026-11-30.csv.gz",
-      "name": "BTCUSD-prices-2026-11-30.csv.gz",
-      "rows": 86400,
-      "bytes": 1524443,
-      "sha256": "a1da943b7d5dae0b05df0eaa65193a4aa2af9b8ecbfa8558ec415bfa15e1ff64"
+      "path": "data/chainlink/daily/prices/BTCUSD/BTCUSD-prices-2026-12-09.csv.gz",
+      "name": "BTCUSD-prices-2026-12-09.csv.gz",
+      "rows": 86399,
+      "bytes": 1550898,
+      "sha256": "dfa65cf70c03ec03ca472596f046816e133d2139393096ece97df86ea0a018ef"
     },
     {
-      "path": "data/chainlink-twap-60s/daily/prices/BTCUSD/BTCUSD-twap60s-prices-2026-11-30.csv.gz",
-      "name": "BTCUSD-twap60s-prices-2026-11-30.csv.gz",
-      "rows": 86400,
-      "bytes": 1305687,
-      "sha256": "446bc798f575858e4e7d05ec0056076c878a1e85bb81d6c30c0810729b5349bb"
+      "path": "data/chainlink-twap-60s/daily/prices/BTCUSD/BTCUSD-twap60s-prices-2026-12-09.csv.gz",
+      "name": "BTCUSD-twap60s-prices-2026-12-09.csv.gz",
+      "rows": 86399,
+      "bytes": 1413736,
+      "sha256": "d50fb5764f396b026010c69f8e7d4271207d2dfa09ee74f7958001e184a8dff3"
     },
     {
-      "path": "data/polymarket/daily/markets/BTC-5m/BTC-5m-markets-2026-11-30.jsonl.gz",
-      "name": "BTC-5m-markets-2026-11-30.jsonl.gz",
+      "path": "data/polymarket/daily/markets/BTC-5m/BTC-5m-markets-2026-12-09.jsonl.gz",
+      "name": "BTC-5m-markets-2026-12-09.jsonl.gz",
       "rows": 292,
-      "bytes": 100849,
-      "sha256": "634c2e4b9a6fb1f5aab53838c8c53e639a0d22702732f7788226772c0b36302e"
+      "bytes": 80622,
+      "sha256": "2412c52e823ee57a59928435364e707a545853b3a489762866de9060e7793087"
     },
     {
-      "path": "data/polymarket/daily/book/BTC-5m/BTC-5m-book-2026-11-30.jsonl.gz",
-      "name": "BTC-5m-book-2026-11-30.jsonl.gz",
-      "rows": 894100,
-      "bytes": 123297895,
-      "sha256": "f411a581e74ae8dc4e2cc217aa868f8f6b169fd0dad21cb1faac75cfc1ac555d"
+      "path": "data/polymarket/daily/book/BTC-5m/BTC-5m-book-2026-12-09.jsonl.gz",
+      "name": "BTC-5m-book-2026-12-09.jsonl.gz",
+      "rows": 908397,
+      "bytes": 134683845,
+      "sha256": "5a00e34d4de728e9e4d2f0497e3d5876f035152b5865475a5a16de2a1af77a8c"
     },
     {
-      "path": "data/polymarket/daily/price_change/BTC-5m/BTC-5m-price_change-2026-11-30.jsonl.gz",
-      "name": "BTC-5m-price_change-2026-11-30.jsonl.gz",
-      "rows": 4198130,
-      "bytes": 308728627,
-      "sha256": "862799fec86a2c98a73c9f789eaab701a48c572955b470f890b03c522bc2faf6"
+      "path": "data/polymarket/daily/price_change/BTC-5m/BTC-5m-price_change-2026-12-09.jsonl.gz",
+      "name": "BTC-5m-price_change-2026-12-09.jsonl.gz",
+      "rows": 4375282,
+      "bytes": 321212958,
+      "sha256": "3920cd0254b2127ab0abca9ab194a2ea133752a281b6799bd775577f4f3cdd94"
     },
     {
-      "path": "data/polymarket/daily/best_bid_ask/BTC-5m/BTC-5m-best_bid_ask-2026-11-30.jsonl.gz",
-      "name": "BTC-5m-best_bid_ask-2026-11-30.jsonl.gz",
-      "rows": 1199152,
-      "bytes": 13899310,
-      "sha256": "cb8e7da4ba31e1df32c94320bdcba6a18483e95236cb95a54fe6e2713a51b700"
+      "path": "data/polymarket/daily/best_bid_ask/BTC-5m/BTC-5m-best_bid_ask-2026-12-09.jsonl.gz",
+      "name": "BTC-5m-best_bid_ask-2026-12-09.jsonl.gz",
+      "rows": 1266106,
+      "bytes": 14237455,
+      "sha256": "010cc8c1205f87a745d2b5d57fb62aba712d7f7b5531c5df38170807e38ec765"
     },
     {
-      "path": "data/polymarket/daily/last_trade_price/BTC-5m/BTC-5m-last_trade_price-2026-11-30.jsonl.gz",
-      "name": "BTC-5m-last_trade_price-2026-11-30.jsonl.gz",
-      "rows": 447132,
-      "bytes": 25138056,
-      "sha256": "c0d3222d2428bd47db8358bd4db5cc405363bb42a755ded9fbeeaa5823183d40"
+      "path": "data/polymarket/daily/last_trade_price/BTC-5m/BTC-5m-last_trade_price-2026-12-09.jsonl.gz",
+      "name": "BTC-5m-last_trade_price-2026-12-09.jsonl.gz",
+      "rows": 453821,
+      "bytes": 25316997,
+      "sha256": "6e757f0d198473e1ef5e42bf0fe38af3f7043d1f7b374dd0ee7ad0bb4615d77c"
     }
   ]
 }

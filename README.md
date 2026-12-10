@@ -118,8 +118,8 @@ price lines themselves are described under
 
 ## Samples / 样例
 
-**[Download the sample bundle](https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz)**
-— one real, unmodified UTC day (**2026-11-30**) of the BTC 5-minute series plus both
+**[Download the sample bundle](https://github.com/outcometick/polymarket-data-samples/releases/latest/download/polymarket-data-samples.tar.gz)**
+— one real, unmodified UTC day (**2026-12-09**) of the BTC 5-minute series plus both
 BTC settlement price lines.
 
 The same sample day, together with the Predict.fun one, is also on
@@ -142,7 +142,7 @@ The same sample day, together with the Predict.fun one, is also on
 > 这是有意的：残缺的归档跑起来不报错却会给出错误结果，所以要么给完整一天，要么不给。
 
 ```bash
-curl -L https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
+curl -L https://github.com/outcometick/polymarket-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
 ```
 
 It unpacks to `polymarket-data-samples/`, laid out exactly like the paid
@@ -154,24 +154,24 @@ ot run . --data ./polymarket-data-samples
 
 | file (inside the bundle) | rows | what |
 |---|---|---|
-| `data/chainlink-twap-60s/…/BTCUSD-twap60s-prices-2026-11-30.csv.gz` | 86,400 | **TWAP 60s stream — settles every market today** |
-| `data/chainlink/…/BTCUSD-prices-2026-11-30.csv.gz` | 86,400 | instantaneous Chainlink feed |
-| `data/polymarket/…/book/BTC-5m/BTC-5m-book-2026-11-30.jsonl.gz` | 894,100 | order-book snapshots, **unthrottled** |
-| `data/polymarket/…/best_bid_ask/BTC-5m/BTC-5m-best_bid_ask-2026-11-30.jsonl.gz` | 1,199,152 | **unthrottled top of book** |
-| `data/polymarket/…/price_change/BTC-5m/BTC-5m-price_change-2026-11-30.jsonl.gz` | 4,198,130 | order-book deltas (best bid/ask), at the 20ms resolution |
-| `data/polymarket/…/last_trade_price/BTC-5m/BTC-5m-last_trade_price-2026-11-30.jsonl.gz` | 447,132 | trade prints, as broadcast |
-| `data/polymarket/…/markets/BTC-5m/BTC-5m-markets-2026-11-30.jsonl.gz` | 292 | markets + outcomes + strikes |
+| `data/chainlink-twap-60s/…/BTCUSD-twap60s-prices-2026-12-09.csv.gz` | 86,399 | **TWAP 60s stream — settles every market today** |
+| `data/chainlink/…/BTCUSD-prices-2026-12-09.csv.gz` | 86,399 | instantaneous Chainlink feed |
+| `data/polymarket/…/book/BTC-5m/BTC-5m-book-2026-12-09.jsonl.gz` | 908,397 | order-book snapshots, **unthrottled** |
+| `data/polymarket/…/best_bid_ask/BTC-5m/BTC-5m-best_bid_ask-2026-12-09.jsonl.gz` | 1,266,106 | **unthrottled top of book** |
+| `data/polymarket/…/price_change/BTC-5m/BTC-5m-price_change-2026-12-09.jsonl.gz` | 4,375,282 | order-book deltas (best bid/ask), at the 20ms resolution |
+| `data/polymarket/…/last_trade_price/BTC-5m/BTC-5m-last_trade_price-2026-12-09.jsonl.gz` | 453,821 | trade prints, as broadcast |
+| `data/polymarket/…/markets/BTC-5m/BTC-5m-markets-2026-12-09.jsonl.gz` | 292 | markets + outcomes + strikes |
 
 The order-book snapshots are unthrottled from 2026-11-28: this day carries
-894,100 of them for BTC-5m, against 132,930 on 2026-10-18 at one per second.
+908,397 of them for BTC-5m, against 132,930 on 2026-10-18 at one per second.
 
-盘口快照自 2026-11-28 起不再限流：本样例日仅 BTC-5m 就有 894,100 条，而按每秒一条
+盘口快照自 2026-11-28 起不再限流：本样例日仅 BTC-5m 就有 908,397 条，而按每秒一条
 限流的 2026-10-18 只有 132,930 条。
 
 **What the unthrottled stream is worth, measured on this day.** A "move" is a
 change in the pair (best bid, best ask) for one token, counted the same way on
-both files. `best_bid_ask` records **455,280** of them. The throttled deltas
-recover **369,446 — 81.1%**. And that is at the finest throttle we run: on this
+both files. `best_bid_ask` records **508,126** of them. The throttled deltas
+recover **399,522 — 78.6%**. And that is at the finest throttle we run: on this
 day deltas were kept at one per 20ms for every asset. Before 2026-10-18 only BTC
 ran at 20ms (ETH at 100ms, everything else at 500ms), so on those days other
 assets keep far less of the top of book. That is the entire reason this stream
@@ -179,7 +179,7 @@ exists.
 
 **未限流的那条流值多少钱，用本样例日实测。**「一次变动」＝某个 token 的
 (最优买价, 最优卖价) 发生变化，两个文件用同一口径计数。`best_bid_ask` 记录了
-**455,280 次**；限流的增量流只能还原 **369,446 次，即 81.1%**。而这已经是我们
+**508,126 次**；限流的增量流只能还原 **399,522 次，即 78.6%**。而这已经是我们
 **最细的限流档位**——样例日当天所有币种的增量流都是每 20ms 保留一条。2026-10-18 之前
 只有 BTC 是 20ms（ETH 100ms、其余币种 500ms），那些日子里其它币种能留下的顶部变动
 远少于此。这就是这条流存在的全部理由。
@@ -203,8 +203,8 @@ timestamp the upstream itself put on the message.
 
 | stream | p50 | p95 |
 |---|---|---|
-| CLOB order book (`recv_ms − event_ts_ms`) | **15 ms** | 51 ms |
-| Top of book, unthrottled (`recv_ms − payload.timestamp`) | **13 ms** | 44 ms |
+| CLOB order book (`recv_ms − event_ts_ms`) | **9 ms** | 53 ms |
+| Top of book, unthrottled (`recv_ms − payload.timestamp`) | **8 ms** | 48 ms |
 
 The Chainlink price lines carry no relay send time from 2026-10-20 on
 (`server_ts_ms` is empty), so their capture latency has no upstream reference
@@ -233,12 +233,12 @@ Every market in this sample carries `raw.cryptoMarketConfig.twapEnabled = true`
 with a **60-second lookback**, so the governing rule is the current one: **Up
 wins when the TWAP value at the close is greater than or equal to the TWAP value
 at the open.** Both values are read from
-`BTCUSD-twap60s-prices-2026-11-30.csv.gz` at the exact boundary seconds, using
+`BTCUSD-twap60s-prices-2026-12-09.csv.gz` at the exact boundary seconds, using
 the full-precision integer column (`full_accuracy_value`; every row in this
 sample carries the relay's own fixed-point integer) — no floating point anywhere
 in the comparison.
 
-On 2026-11-30 the BTC 5-minute series had **288 markets settling inside the
+On 2026-12-09 the BTC 5-minute series had **288 markets settling inside the
 day** (the file's other 4 rows close after midnight and settle in the next
 day's file):
 
@@ -255,11 +255,11 @@ one matches Polymarket.
 
 本样例中每个市场的 `raw.cryptoMarketConfig.twapEnabled` 均为 `true`、**回看 60 秒**，
 因此适用当前规则：**收盘时刻 TWAP 值 ≥ 开盘时刻 TWAP 值则 Up 赢**。两端取值均来自
-`BTCUSD-twap60s-prices-2026-11-30.csv.gz` 中精确边界秒的全精度整数列
+`BTCUSD-twap60s-prices-2026-12-09.csv.gz` 中精确边界秒的全精度整数列
 （`full_accuracy_value`；本样例每一行都是 relay 自己发布的定点整数），比较过程全程
 不使用浮点。
 
-2026-11-30 当天 BTC 5 分钟局共 **288 个在本日内结算的市场**（文件中另外 4 行收盘在
+2026-12-09 当天 BTC 5 分钟局共 **288 个在本日内结算的市场**（文件中另外 4 行收盘在
 午夜之后，于次日文件结算）：两端都持有精确边界秒 TWAP 报价的 **287 个，287/287
 全部与官方结果一致**；另有 1 个因某一端边界秒不在本文件内，按不可独立证明处理、
 不作判定。
@@ -280,9 +280,9 @@ outcomes. Node 18+, no dependencies.
 向 Polymarket 自己的接口核对官方结果。需要 Node 18+，无依赖。
 
 ```bash
-git clone https://github.com/outcometick/polymarket-tick-data-samples
-curl -L https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
-node polymarket-tick-data-samples/verify/verify-settlement.mjs --data ./polymarket-data-samples --official 30
+git clone https://github.com/outcometick/polymarket-data-samples polymarket-data-samples-repo
+curl -L https://github.com/outcometick/polymarket-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
+node polymarket-data-samples-repo/verify/verify-settlement.mjs --data ./polymarket-data-samples --official 30
 ```
 
 The published audit: https://outcometick.com/polymarket-settlement-audit
